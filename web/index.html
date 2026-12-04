@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f2">
+  <title>IELTS Writing Practice</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/practice.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="/" class="brand">Writing<span>Practice</span></a>
+      <span>IELTS Academic</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="intro">
+      <h1>IELTS Writing</h1>
+      <p>Savolni tanlang, inglizcha javob yozing va Gemini’dan mezonlar bo‘yicha izoh oling.</p>
+    </section>
+    <ol class="steps" aria-label="Mashq bosqichlari">
+      <li id="step-1" aria-current="step"><span>1</span> Task 1</li>
+      <li id="step-2"><span>2</span> Task 2</li>
+      <li id="step-3"><span>3</span> Natija</li>
+    </ol>
+
+    <p id="load-status" class="status" role="status">Savollar yuklanmoqda…</p>
+    <form id="practice" class="practice-grid" hidden>
+      <section class="panel question">
+        <div class="eyebrow" id="task-label"></div>
+        <h2 id="task-heading">Savol</h2>
+        <label for="question-menu">Savolni tanlang</label>
+        <select id="question-menu"></select>
+        <p class="category" id="category"></p>
+        <p class="prompt" id="question-text" lang="en"></p>
+        <a id="chart-link" target="_blank" rel="noopener" hidden>
+          <img id="chart" width="960" height="520" alt="">
+        </a>
+      </section>
+
+      <section class="panel response">
+        <div class="eyebrow">Writing</div>
+        <h2>Javobingiz</h2>
+        <label for="answer" id="word-target"></label>
+        <textarea id="answer" lang="en" autocomplete="off" spellcheck="false" maxlength="10000"
+          placeholder="Write your response here…" required></textarea>
+        <div class="writing-meta">
+          <span id="word-count">0 so‘z</span>
+          <span id="request-status" role="status"></span>
+        </div>
+        <p id="error-message" class="error" role="alert" hidden></p>
+        <div class="actions">
+          <button type="button" id="skip" class="secondary">O‘tkazib yuborish</button>
+          <button type="submit" id="submit" class="primary">Baholash</button>
+        </div>
+      </section>
+    </form>
+
+    <section id="results" class="results" hidden>
+      <div class="result-heading">
+        <div>
+          <div class="eyebrow">Gemini baholashi</div>
+          <h2 tabindex="-1" id="results-heading">Mashq natijasi</h2>
+        </div>
+        <a href="/" id="restart" class="secondary">Yangi mashq</a>
+      </div>
+      <div id="result-cards"></div>
+      <div class="actions" id="next-actions" hidden>
+        <button type="button" id="next" class="primary">Task 2 ga o‘tish</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

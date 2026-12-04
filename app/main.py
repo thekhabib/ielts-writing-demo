@@ -48,3 +48,4 @@ def evaluate(submission: Submission) -> Evaluation:
 
 
 app.mount("/media", StaticFiles(directory=ROOT / "media"), name="media")
+app.mount("/", StaticFiles(directory=ROOT / "web", html=True), name="web")
