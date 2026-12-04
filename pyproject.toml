@@ -1,0 +1,18 @@
+[project]
+name = "ielts-writing-demo"
+version = "0.1.0"
+description = "Local IELTS Academic Writing practice with Gemini."
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115,<1",
+    "google-genai>=1.47,<3",
+    "python-dotenv>=1,<2",
+    "uvicorn>=0.34,<1",
+]
+
+[dependency-groups]
+dev = ["httpx>=0.28,<1", "pytest>=8,<10"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

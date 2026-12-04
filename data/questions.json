@@ -1,0 +1,342 @@
+[
+  {
+    "id": "t1-01",
+    "task_type": 1,
+    "category": "Line graph",
+    "title": "Bus journeys in three cities",
+    "prompt": "The line graph shows the average number of bus journeys made per resident in three cities from 2010 to 2025. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "image": "charts/t1-01.png",
+    "chart_data": {
+      "unit": "Journeys per resident",
+      "labels": [
+        "2010",
+        "2015",
+        "2020",
+        "2025"
+      ],
+      "series": {
+        "Navon": [
+          30,
+          38,
+          42,
+          55
+        ],
+        "Daran": [
+          46,
+          45,
+          35,
+          40
+        ],
+        "Selin": [
+          18,
+          20,
+          28,
+          34
+        ]
+      }
+    }
+  },
+  {
+    "id": "t1-02",
+    "task_type": 1,
+    "category": "Line graph",
+    "title": "Electricity use in two regions",
+    "prompt": "The line graph shows household electricity use in two regions during the first six months of a year. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "image": "charts/t1-02.png",
+    "chart_data": {
+      "unit": "Average kWh per household",
+      "labels": [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun"
+      ],
+      "series": {
+        "North": [
+          420,
+          390,
+          330,
+          300,
+          285,
+          290
+        ],
+        "South": [
+          295,
+          285,
+          270,
+          285,
+          330,
+          375
+        ]
+      }
+    }
+  },
+  {
+    "id": "t1-03",
+    "task_type": 1,
+    "category": "Bar chart",
+    "title": "Park use at weekends",
+    "prompt": "The bar chart compares the numbers of visitors to four city parks on a Saturday and a Sunday. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "image": "charts/t1-03.png",
+    "chart_data": {
+      "unit": "Visitors",
+      "labels": [
+        "Riverside",
+        "Oakwood",
+        "Central",
+        "Hilltop"
+      ],
+      "series": {
+        "Saturday": [
+          420,
+          310,
+          540,
+          240
+        ],
+        "Sunday": [
+          480,
+          280,
+          610,
+          330
+        ]
+      }
+    }
+  },
+  {
+    "id": "t1-04",
+    "task_type": 1,
+    "category": "Bar chart",
+    "title": "Ways of travelling to school",
+    "prompt": "The bar chart compares the percentages of pupils at two schools who use four types of transport to get to school. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "image": "charts/t1-04.png",
+    "chart_data": {
+      "unit": "Share of pupils (%)",
+      "labels": [
+        "Walk",
+        "Bus",
+        "Car",
+        "Cycle"
+      ],
+      "series": {
+        "School A": [
+          38,
+          26,
+          24,
+          12
+        ],
+        "School B": [
+          25,
+          36,
+          31,
+          8
+        ]
+      }
+    }
+  },
+  {
+    "id": "t1-05",
+    "task_type": 1,
+    "category": "Pie chart",
+    "title": "Household water use",
+    "prompt": "The pie chart shows how a group of households divided its water use among five activities in one year. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "image": "charts/t1-05.png",
+    "chart_data": {
+      "unit": "Share of total water use (%)",
+      "labels": [
+        "Bathing",
+        "Laundry",
+        "Toilets",
+        "Garden",
+        "Kitchen"
+      ],
+      "series": {
+        "Water use": [
+          32,
+          24,
+          19,
+          15,
+          10
+        ]
+      }
+    }
+  },
+  {
+    "id": "t1-06",
+    "task_type": 1,
+    "category": "Pie chart",
+    "title": "A museum's sources of income",
+    "prompt": "The pie chart shows the share of a local museum's annual income from five sources. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "image": "charts/t1-06.png",
+    "chart_data": {
+      "unit": "Share of annual income (%)",
+      "labels": [
+        "Tickets",
+        "Grants",
+        "Shop",
+        "Donations",
+        "Events"
+      ],
+      "series": {
+        "Income": [
+          36,
+          28,
+          16,
+          12,
+          8
+        ]
+      }
+    }
+  },
+  {
+    "id": "t1-07",
+    "task_type": 1,
+    "category": "Table",
+    "title": "Library membership by age",
+    "prompt": "The table gives the numbers of registered members in four age groups at a public library in three different years. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "image": "charts/t1-07.png",
+    "chart_data": {
+      "unit": "Registered members",
+      "labels": [
+        "Under 18",
+        "18–34",
+        "35–54",
+        "55 and over"
+      ],
+      "series": {
+        "2015": [
+          820,
+          640,
+          560,
+          320
+        ],
+        "2020": [
+          910,
+          720,
+          590,
+          460
+        ],
+        "2025": [
+          1050,
+          810,
+          680,
+          610
+        ]
+      }
+    }
+  },
+  {
+    "id": "t1-08",
+    "task_type": 1,
+    "category": "Table",
+    "title": "Monthly rainfall at four stations",
+    "prompt": "The table shows the amount of rainfall recorded at four weather stations from March to June. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "image": "charts/t1-08.png",
+    "chart_data": {
+      "unit": "Rainfall (mm)",
+      "labels": [
+        "Station A",
+        "Station B",
+        "Station C",
+        "Station D"
+      ],
+      "series": {
+        "Mar": [
+          42,
+          57,
+          31,
+          68
+        ],
+        "Apr": [
+          49,
+          45,
+          37,
+          72
+        ],
+        "May": [
+          36,
+          39,
+          48,
+          55
+        ],
+        "Jun": [
+          24,
+          31,
+          54,
+          43
+        ]
+      }
+    }
+  },
+  {
+    "id": "t2-01",
+    "task_type": 2,
+    "category": "Opinion",
+    "title": "Public libraries in a digital age",
+    "prompt": "Some people argue that public libraries are no longer necessary because most information is available online. To what extent do you agree or disagree?"
+  },
+  {
+    "id": "t2-02",
+    "task_type": 2,
+    "category": "Opinion",
+    "title": "Financial skills at school",
+    "prompt": "Secondary schools should require all students to take a course in personal finance. To what extent do you agree or disagree?"
+  },
+  {
+    "id": "t2-03",
+    "task_type": 2,
+    "category": "Discuss both views",
+    "title": "Making space in city centres",
+    "prompt": "Some people believe cities should use vacant land for housing, while others think it should become public green space. Discuss both views and give your own opinion."
+  },
+  {
+    "id": "t2-04",
+    "task_type": 2,
+    "category": "Discuss both views",
+    "title": "Experience or qualifications",
+    "prompt": "Some employers value work experience more than academic qualifications. Others believe qualifications are more important. Discuss both views and give your own opinion."
+  },
+  {
+    "id": "t2-05",
+    "task_type": 2,
+    "category": "Advantages and disadvantages",
+    "title": "Studying from home",
+    "prompt": "Some universities allow students to complete entire degree programmes online. What are the advantages and disadvantages of this approach?"
+  },
+  {
+    "id": "t2-06",
+    "task_type": 2,
+    "category": "Advantages and disadvantages",
+    "title": "A four-day workweek",
+    "prompt": "Some companies are moving to a four-day workweek while keeping employees' salaries the same. What are the advantages and disadvantages of this change?"
+  },
+  {
+    "id": "t2-07",
+    "task_type": 2,
+    "category": "Problems and solutions",
+    "title": "Food waste at home",
+    "prompt": "Many households throw away food that could still be eaten. What problems does this cause, and what measures could reduce household food waste?"
+  },
+  {
+    "id": "t2-08",
+    "task_type": 2,
+    "category": "Problems and solutions",
+    "title": "Traffic near schools",
+    "prompt": "Traffic congestion near schools has increased in some towns. What problems does it create, and what steps could local authorities take to address them?"
+  },
+  {
+    "id": "t2-09",
+    "task_type": 2,
+    "category": "Two-part question",
+    "title": "Repairing household items",
+    "prompt": "Fewer people repair household items when they break, preferring to buy replacements. Why has this happened? How might this change affect local communities?"
+  },
+  {
+    "id": "t2-10",
+    "task_type": 2,
+    "category": "Two-part question",
+    "title": "Learning a second language",
+    "prompt": "Many adults learn a second language long after leaving school. What motivates them to do this? What can language courses do to help them continue learning?"
+  }
+]
