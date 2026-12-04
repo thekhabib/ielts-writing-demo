@@ -9,12 +9,12 @@ from app.main import app
 
 client = TestClient(app)
 
-criterion = {"band": 6, "feedback": "Asosiy fikrni aniq dalil bilan rivojlantiring."}
+criterion = {"band": 6, "feedback": "Asosiy fikrni aniq dalil bilan rivojlantiring.", "evidence": []}
 evaluation = {
     "task": criterion,
     "coherence": criterion,
     "vocabulary": criterion,
-    "grammar": {"band": 7, "feedback": "Gap tuzilmalari xilma-xil."},
+    "grammar": {"band": 7, "feedback": "Gap tuzilmalari xilma-xil.", "evidence": []},
     "corrections": [],
     "next_steps": ["Ikkinchi dalilga aniq misol qo‘shing."],
 }
@@ -56,7 +56,10 @@ def test_task_2_returns_backend_calculated_band(gemini_api):
     gemini_api.assert_called_once()
     content = gemini_api.call_args.kwargs["contents"]
     assert len(content) == 1
-    assert json.loads(content[0].text)["candidate_answer"] == "Libraries should remain open."
+    prompt_data = json.loads(content[0].text)
+    assert prompt_data["candidate_answer"] == "Libraries should remain open."
+    assert prompt_data["question_category"] == "Opinion"
+    assert prompt_data["word_count"] == 4
 
 
 def test_task_1_sends_chart_data_and_the_chart_image(gemini_api):
@@ -68,7 +71,9 @@ def test_task_1_sends_chart_data_and_the_chart_image(gemini_api):
     assert result.json()["task_type"] == 1
     gemini_api.assert_called_once()
     text, image = gemini_api.call_args.kwargs["contents"]
-    assert json.loads(text.text)["chart_data"]["series"]["Daran"] == [46, 45, 35, 40]
+    prompt_data = json.loads(text.text)
+    assert prompt_data["chart_data"]["series"]["Daran"] == [46, 45, 35, 40]
+    assert prompt_data["question_category"] == "Line graph"
     assert image.inline_data.mime_type == "image/png"
     assert image.inline_data.data == client.get("/media/charts/t1-01.png").content
 
@@ -96,3 +101,35 @@ def test_quota_failure_is_reported_to_the_user(gemini_api):
     assert result.status_code == 429
     assert "limit" in result.json()["detail"]
     gemini_api.assert_called_once()
+
+
+def test_corrections_and_evidence_must_quote_the_submitted_answer(gemini_api):
+    assessment = {
+        **evaluation,
+        "task": {**criterion, "evidence": ["Libraries   should remain", "Invented example"]},
+        "corrections": [
+            {"original": "remain open", "revision": "stay open", "reason": "Muqobil ibora."},
+            {"original": "are closing today", "revision": "close today", "reason": "Bu ibora yo‘q."},
+        ],
+    }
+    gemini_api.return_value.text = json.dumps(assessment)
+
+    result = client.post(
+        "/evaluate", json={"question_id": "t2-01", "answer": "Libraries should remain open."}
+    )
+
+    assert result.status_code == 200
+    grounded = result.json()["assessment"]
+    assert grounded["task"]["evidence"] == ["Libraries should remain"]
+    assert [item["original"] for item in grounded["corrections"]] == ["remain open"]
+
+
+def test_invalid_per_criterion_band_is_rejected(gemini_api):
+    gemini_api.return_value.text = json.dumps({
+        **evaluation, "task": {**criterion, "band": 6.3},
+    })
+
+    result = client.post("/evaluate", json={"question_id": "t2-01", "answer": "An example."})
+
+    assert result.status_code == 502
+    assert "band" not in result.json()
